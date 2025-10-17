@@ -1,0 +1,69 @@
+<form class="row g-3 needs-validation" [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <div class="col-md-4">
+    <label for="validationCustom01" class="form-label">First name</label>
+    <input type="text" class="form-control" formControlName="firstname">
+    <div class="text-danger" *ngIf="userForm.controls['firstname'].invalid  &&(userForm.controls['firstname'].touched || userForm.controls['firstname'].dirty || issubmitted)">
+     <span *ngIf="userForm.controls['firstname'].errors?.['required']">This is Required</span>
+     <span *ngIf="userForm.controls['firstname'].errors?.['minlength']">Minimum 3 Character is Required</span>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <label for="validationCustom02" class="form-label">Last name</label>
+    <input type="text" class="form-control" formControlName="lastname">
+    <div class="text-danger" *ngIf="userForm.controls['lastname'].invalid  &&(userForm.controls['lastname'].touched || userForm.controls['lastname'].dirty || issubmitted)">
+     <span *ngIf="userForm.controls['lastname'].errors?.['required']">This is Required</span>
+     <span *ngIf="userForm.controls['lastname'].errors?.['minlength']">Minimum 4 Character is Required</span>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <label for="validationCustomUsername" class="form-label">Username</label>
+    <div class="input-group has-validation">
+      <span class="input-group-text" id="inputGroupPrepend">&#64;</span>
+      <input type="text" class="form-control"  formControlName="username">
+    </div>
+    <div class="text-danger" *ngIf="userForm.controls['username'].invalid &&(userForm.controls['username'].touched || userForm.controls['username'].dirty || issubmitted)">
+     <span *ngIf="userForm.controls['username'].errors?.['required']">This is Required</span>
+     <span *ngIf="userForm.controls['username'].errors?.['email']">Enter valid Email</span>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <label for="validationCustom03" class="form-label">City</label>
+    <input type="text" class="form-control"  formControlName="city">
+    <div class="text-danger" *ngIf="userForm.controls['city'].invalid  &&(userForm.controls['city'].touched || userForm.controls['city'].dirty || issubmitted)">
+     <span *ngIf="userForm.controls['city'].errors?.['required']">This is Required</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <label for="validationCustom04" class="form-label">State</label>
+    <select class="form-select"  formControlName="state">
+      <option selected disabled value="">Choose...</option>
+      <option>Maharastra</option>
+      <option>Goa</option>
+      <option>Bihar</option>
+    </select>
+   <div class="text-danger" *ngIf="userForm.controls['state'].invalid  &&(userForm.controls['state'].touched || userForm.controls['state'].dirty || issubmitted)">
+     <span *ngIf="userForm.controls['state'].errors?.['required']">This is Required</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <label for="validationCustom05" class="form-label">Zip</label>
+    <input type="text" class="form-control"  formControlName="zipcode">
+    <div class="text-danger" *ngIf="userForm.controls['zipcode'].invalid  &&(userForm.controls['zipcode'].touched || userForm.controls['zipcode'].dirty || issubmitted)">
+     <span *ngIf="userForm.controls['zipcode'].errors?.['required']">This is Required</span>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value=""  formControlName="isAggre">
+      <label class="form-check-label" for="invalidCheck">
+        Agree to terms and conditions
+      </label>
+       <div class="text-danger" *ngIf="userForm.controls['isAggre'].invalid  &&(userForm.controls['isAggre'].touched || userForm.controls['isAggre'].dirty || issubmitted)">
+     <span *ngIf="userForm.controls['isAggre'].errors?.['required']">You must agree before submitting.</span>
+    </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary"  type="submit"  (click)="onSubmit()">Submit form</button>
+  </div>
+</form>

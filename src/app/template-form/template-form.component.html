@@ -1,0 +1,70 @@
+<form class="row g-3 needs-validation" novalidate #userform="ngForm">
+  <div class="col-md-4">
+    <label for="validationCustom01" class="form-label">First name</label>
+    <input type="text" name="firstname" #firstname="ngModel" [(ngModel)]="userobj.firstname" class="form-control" id="validationCustom01" minlength="3" required>
+    <div class="text-danger" *ngIf="firstname.invalid && (firstname.touched || firstname.dirty)|| issubmitted">
+      <span *ngIf="firstname.errors?.['required']">This is required</span>
+      <span *ngIf="firstname.errors?.['minlength']">Minimum 3 Character is required</span>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <label for="validationCustom02" class="form-label">Last name</label>
+    <input type="text" name="lastname" #lastname="ngModel" [(ngModel)]="userobj.lastname"class="form-control" id="validationCustom02" minlength="4" required>
+    <div class="text-danger" *ngIf="lastname.invalid && (lastname.touched || lastname.dirty)|| issubmitted">
+      <span *ngIf="lastname.errors?.['required']">This is required</span>
+      <span *ngIf="lastname.errors?.['minlength']">Minimum 4 Character is required</span>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <label for="validationCustomUsername" class="form-label">Username</label>
+    <div class="input-group has-validation">
+      <span class="input-group-text" id="inputGroupPrepend">&#64;</span>
+      <input type="text" name="username" #username="ngModel" [(ngModel)]="userobj.username" pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,63}$" class="form-control" id="validationCustomUsername" aria-describedby="inputGroupPrepend" required>
+    </div>
+    <div class="text-danger" *ngIf="username.invalid && (username.touched || username.dirty)|| issubmitted">
+      <span *ngIf="username.errors?.['required']">This is required</span>
+      <span *ngIf="username.errors?.['pattern']">Please Enter Valid Email</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <label for="validationCustom03" class="form-label">City</label>
+    <input type="text" name="city" #city="ngModel" [(ngModel)]="userobj.city"class="form-control" id="validationCustom03" required>
+    <div class="text-danger" *ngIf="city.invalid && (city.touched || city.dirty)|| issubmitted">
+      <span *ngIf="city.errors?.['required']">This is required</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <label for="validationCustom04" class="form-label">State</label>
+    <select class="form-select"  name="state" #state="ngModel" [(ngModel)]="userobj.state" id="validationCustom04" required>
+      <option selected disabled value="">Choose...</option>
+      <option>Maharastra</option>
+       <option>Goa</option>
+        <option>Bihar</option>
+    </select>
+    <div class="text-danger" *ngIf="state.invalid && (state.touched || state.dirty)|| issubmitted">
+      <span *ngIf="state.errors?.['required']">This is required</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <label for="validationCustom05" class="form-label">Zip</label>
+    <input type="text" name="zipcode" #zipcode="ngModel" [(ngModel)]="userobj.zipcode" pattern="^\d{6}(?:[-\s]\d{4})?$" class="form-control" id="validationCustom05" required>
+   <div class="text-danger" *ngIf="zipcode.invalid && (zipcode.touched || zipcode.dirty)|| issubmitted">
+      <span *ngIf="zipcode.errors?.['required']">This is required</span>
+      <span *ngIf="zipcode.errors?.['pattern']">Please Enter Valid Code</span>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="form-check">
+      <input class="form-check-input"  name="isAggre" #isAggre="ngModel" [(ngModel)]="userobj.isAggre" type="checkbox" value="" id="invalidCheck" required>
+      <label class="form-check-label" for="invalidCheck">
+        Agree to terms and conditions
+      </label>
+     <div class="text-danger" *ngIf="isAggre.invalid && (isAggre.touched || isAggre.dirty)|| issubmitted">
+      <span *ngIf="isAggre.errors?.['required']">You must agree before submitting.</span>
+    </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit" [disabled]="!userform.form.valid" (click)="onSubmit(userform)">Submit form</button>
+  </div>
+</form>
